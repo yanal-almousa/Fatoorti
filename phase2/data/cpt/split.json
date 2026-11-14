@@ -1,0 +1,31 @@
+{
+  "seed": 42,
+  "train": [
+    "B01.txt",
+    "B02.txt",
+    "B03.txt",
+    "B04.txt",
+    "B05.txt",
+    "B06.txt",
+    "B07.txt",
+    "B08.txt",
+    "tariff_page_01.txt",
+    "tariff_page_02.txt",
+    "tariff_page_04.txt",
+    "tariff_page_05.txt",
+    "tariff_page_06.txt",
+    "tariff_page_07.txt",
+    "tariff_page_08.txt",
+    "tariff_page_09.txt",
+    "tariff_page_10.txt",
+    "tariff_page_11.txt",
+    "tariff_page_12.txt",
+    "tariff_page_13.txt",
+    "tariff_page_14.txt"
+  ],
+  "heldout": [
+    "B09.txt",
+    "B10.txt",
+    "tariff_page_03.txt"
+  ]
+}

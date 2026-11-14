@@ -1,0 +1,11 @@
+# Install on a compatible CUDA-enabled Colab environment.
+torch
+transformers
+peft
+accelerate
+bitsandbytes
+numpy
+pandas
+matplotlib
+PyYAML
+sentencepiece
