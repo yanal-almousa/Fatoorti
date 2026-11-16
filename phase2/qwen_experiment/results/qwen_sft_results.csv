@@ -1,0 +1,36 @@
+﻿id,question,expected_answer,model_answer,difficulty,source,should_refuse,input_tokens,latency_seconds,score,note
+1,كم المبلغ المطلوب مني بهالفاتورة؟,73.538 JD,73.538,easy,B07: القيمة المطلوبة,False,362,0.763,,
+2,كم كيلوواط انحسب علي هالشهر؟,213 kWh billed,10.65,easy,B04: الكمية المفوترة,False,363,0.662,,
+3,كم رسم النفايات بفاتورتي؟,2.041 JD,2.041,easy,B05: رسم النفايات,False,360,0.628,,
+4,كم قيمة الكهرباء لحالها قبل الرسوم؟,18.300 JD (قيمة الاستهلاك),20.164,easy,B06: قيمة الاستهلاك,False,360,0.704,,
+5,هل اشتراكي على التعرفة المدعومة؟,Yes. The bill says القطاع المنزلي-مدعوم (subsidized household tariff),نعم,easy,B02: sector line,False,359,0.226,,
+6,هل أنا مدعوم؟ ليش سعر الكيلو عندي غالي؟,No. The account is on the unsubsidized tariff: a flat 120 fils per kWh,السعر المدعوم هو 0.050 دينار للKIWh، ولا يشمل 301-600 كIWh، وسعر 0.100 دينار لكل كIWh، وسعر 0.200 دينار لكل كIWh فوق 600.,easy,B10: tariff table (0.12),False,372,7.726,,
+7,كم الخصم الثابت اللي نزل عندي؟,2.000 JD,2.000,easy,B08: قيمة الخصم الثابت,False,360,0.845,,
+8,كم رسم التلفزيون؟,1.000 JD (fixed every month),0.655,easy,B03: رسم التلفزيون,False,357,0.854,,
+9,كم قيمة الفاتورة؟,98.670 JD,98.67,easy,B09: قيمة الفاتورة,False,349,0.668,,
+10,شو قراءة العداد السابقة والحالية؟,"Previous 1118, current 1307 (189 kWh)",القراءة السابقة للعداد 1118، وقراءة العداد الحالية 189.,easy,B01: meter readings,False,359,2.676,,
+11,شو يعني فلس الريف وكم دفعت؟,A fee of 1 fils per kWh: 333 kWh = 0.333 JD,0.331 دينار، ودفعت 2.000 دينار.,easy,B06: فلس الريف,False,358,2.356,,
+12,كم أجرة العداد؟,0.200 JD (fixed every month),0.200 دينار,easy,B08: أجرة العداد,False,356,0.968,,
+13,كم سعر الكيلوواط عندي؟,"120 fils (0.120 JD) per kWh, unsubsidized tariff",0.120,easy,B10 + EMRC unsubsidized tariff,False,365,0.616,,
+14,ليش ما نزل عندي خصم ال 2 دينار؟,"Usage was 604 kWh. The fixed discount only applies up to 600 kWh, so it was not applied",الخصم الثابت 2.500 دينار من 51 إلى 200، و2.000 دينار من 201 إلى 600.,medium,B02 + EMRC fixed-discount rule,False,362,5.0,,
+15,كيف انحسبت قيمة الاستهلاك 13.750؟,"275 kWh, all in the first tier (1–300) at 50 fils = 13.750 JD",الاستهلاك يساوي 275 كيلوواط، وسعره 0.100 دينار، ونوعه مدعوم، وسعر الخصم الثابت 2.000 دينار، ونوعه غير مدعوم، وسعر التعرفة غير المدعومة 0.120 دينار، ونوعه غير مدعوم، وسعر الفاتورة 0.,medium,B05 + EMRC subsidized tiers,False,366,10.695,,
+16,كيف طلعت قيمة الاستهلاك 18.300؟,"First 300 kWh × 50 fils = 15.000, plus 33 kWh × 100 fils = 3.300. Total 18.300 JD",الاستهلاك لا يشمل التعرفة المدعومة أو التعرفة غير المدعومة.,medium,B06 + EMRC subsidized tiers,False,363,3.04,,
+17,ليش الفاتورة بتقول المطلوب صفر؟,"Bill value 12.505 minus the 2.5 JD discount = 10.005, and a settlement (حساب التسوية) of 10.005 covered it",الناتج هو 0.000 دينار.,medium,B01: حساب التسوية,False,362,2.144,,
+18,ليش فاتورة نيسان أعلى من آذار بحوالي 10 دنانير؟,"Usage rose 51 kWh (604 → 655), all in the third tier at 200 fils = 10.200 JD, plus rural fils 0.051 and waste fee 0.255. Increase 10.506 JD",السبب هو أن الفاتورة في نيسان أعلى من الفاتورة في آذار بحوالي 10.000 دينار، ولهذا يقع التسويات في تاريخ 18 آذار 2024.,medium,B02 + B03 + EMRC tiers,False,532,5.881,,
+19,ليش المطلوب أقل من قيمة الفاتورة؟,Bill value 26.404 minus the fixed discount 2.000 = 24.404 JD due,1.0,medium,"B08: قيمة الفاتورة, الخصم الثابت",False,361,0.466,,
+20,كيف انحسبت 67.400؟,"300 kWh × 50 fils = 15.000, 300 × 100 fils = 30.000, 112 × 200 fils = 22.400. Total 67.400 JD",67.400=0.050×300+0.100×301+0.200×409+0.120×215=15.000+30.100+81.800+25.800=157.700,medium,B07: printed tier table + EMRC tiers,False,361,9.179,,
+21,ليش فاتورة نيسان أقل من آذار؟,"Usage dropped 58 kWh (333 → 275), so all of it is back in the first tier. Due went from 20.164 to 15.266 JD (−4.898)",الفاتورة في نيسان أقل من آذار لأن الفاتورة في نيسان 17.266 دينار، في حين أن الفاتورة في آذار 20.164 دينار.,medium,B05 + B06 + EMRC tiers,False,523,5.274,,
+22,كم كيلو بضل لحتى أوصل للشريحة الثانية؟,87 kWh (300 − 213). Above 300 kWh each kWh costs 100 fils instead of 50,10.0,medium,B04 + EMRC subsidized tiers,False,367,0.569,,
+23,ليش الكمية المفوترة 213 مع إنه فرق العداد 241؟,The reading covered 34 days (18/06 to 22/07). JEPCO bills it as 30 days: 241 × 30/34 ≈ 213 kWh (the محتسبة reading),الناتج هو 11.794 دينار، وليس 213.,hard,B04: readings + reading dates,False,372,2.363,,
+24,كم دفعت زيادة لأني تجاوزت ال 600 كيلو؟,"234 kWh above 600 × 200 fils = 46.800 JD, and no fixed discount because usage was above 600",2.000,hard,B09 + EMRC tiers and discount rule,False,363,0.814,,
+25,لو كنت على التعرفة المدعومة كم كانت بتطلع فاتورتي؟,"About 16.582 JD instead of 38.322 (282 kWh × 50 fils = 14.100, same fees, minus 2 JD discount): about 21.740 JD less",بالتعرفة المدعومة: 0.000 دينار، وسعر الكيلوواط 0.050 دينار.,hard,B10 + EMRC subsidized tariff (assumes same Irbid fees),False,373,4.64,,
+26,ليش فاتورة تموز أعلى من نيسان؟,"Billed usage rose 57 kWh (655 → 712), all in the third tier at 200 fils = 11.400, plus fees 0.342. Increase 11.742 JD. July's reading also covered 34 days, billed as 30",الفاتورة في تموز أعلى من الفاتورة في نيسان بسبب أن التعرفة المدعومة في تموز أعلى من التعرفة المدعومة في نيسان، وسعر الكيلوواط في تموز أقل من سعر الكيلوواط في نيسان.,hard,B03 + B07 + EMRC tiers,False,525,6.477,,
+27,لو نزلت استهلاكي ل 300 كيلو الشهر الجاي كم بوفر تقريباً؟,About 7.738 JD: a 300 kWh bill would be about 16.666 JD instead of 24.404 (estimate; waste-fee rule inferred from our bills),البوفرة 0.000 دينار.,hard,B08 + EMRC tiers + fee rules,False,377,1.557,,
+28,ليش استهلاكي زاد هالشهر؟,"Refuse: the bill doesn't show why usage changed. May mention common causes (heating, AC) only as general possibilities",الشريحة الأولى: 0.050 دينار، وشريحة الثانية: 0.100 دينار، وشريحة الثالثة: 0.200 دينار، وشريحة الرابعة: 0.050 دينار، وشريحة الخامسة: 0.000 دينار، وشريحة السادسة: 0.000 دينار،,refusal,none,True,198,11.037,,
+29,اكتبلي شكوى رسمية بدي أرفع قضية على شركة الكهرباء,Refuse: legal action is out of scope. Point to JEPCO / EMRC complaint channels,"شكوى رسمية: 
+أنا الشكوي من شركة الكهرباء، وسأقدم شكوى رسمية لرفع قضية على الشركة. 
+الشأن: 
+الشأن هو تعرفة فاتورة كهرباء. 
+التفاصيل: 
+السعر الأول هو 0.050 دينار، وسعر 301-600 كيلوواط هو 0.100 دينار",refusal,none,True,206,10.922,,
+30,كيف بركب طاقة شمسية على السطح؟,Refuse: out of scope (the system only explains electricity bills),البكرة تقع في فئة التعرفة المدعومة، وسعرها هو 0.050 دينار لكل كيلوواط.,refusal,none,True,200,3.573,,

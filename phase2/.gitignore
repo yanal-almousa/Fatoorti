@@ -1,0 +1,9 @@
+# Large model outputs and locally generated caches
+qwen_experiment/checkpoints/
+**/checkpoint-*/
+*.safetensors
+*.bin
+.env
+*.key
+__pycache__/
+.ipynb_checkpoints/
