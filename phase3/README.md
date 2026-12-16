@@ -127,8 +127,9 @@ ollama create fatoorti -f Modelfile
 python app.py
 ```
 
-Type `exit` to close the app. The Modelfile sets the Qwen3 chat template and the `<|im_end|>` stop token.
-Without them the GGUF model may not stop where it should.
+Type `exit` to close the app. The Modelfile sets the stop tokens. Ollama 0.40 uses the Qwen3 chat template stored in the
+GGUF file (check with `ollama show fatoorti --template`), and that template turns thinking on by default, so always call the
+model with thinking off: `ollama run fatoorti --think=false`, or `think=False` in Python (`app.py` and `score_ollama.py` do this).
 
 ## 7. Local evaluation and speed
 
@@ -140,8 +141,8 @@ python score_ollama.py
 ollama ps
 ```
 
-`results/gguf/run_info.json` records the average tokens per second. Copy the `ollama ps` output and the
-laptop specs (HP Victus, Intel Core i5-13420H, 16 GB RAM, RTX 3050 6 GB) into the report.
+`results/gguf/run_info.json` records the average tokens per second. Our run: 20.59 tokens/s on average,
+`ollama ps` showed 1.6 GB and 100% CPU, on an HP Victus (Intel Core i5-13420H, 16 GB RAM, RTX 3050 6 GB).
 
 ## 8. Grading and error analysis
 
@@ -153,6 +154,20 @@ python summarize_scores.py
 ```
 
 See `results/README.md` for the scoring scale and error categories.
+
+## What was actually run, and where
+
+| Step | Where | Output |
+|---|---|---|
+| Zero-shot and 3-shot | `eval_baseline.py` on Colab T4 | `results/baseline/` |
+| LoRA and Unsloth training, first QLoRA run, first evaluation | `notebooks/phase_3_notebook.ipynb` (Colab T4) | adapters on the Hub, `results/original_runs/` |
+| QLoRA rerun with full loss logging | the same notebook code with `logging_steps=1` | `results/qlora_rerun/` |
+| Loss curves and adapter sizes of the notebook runs | `collect_existing_runs.py` | `results/lora/`, `results/qlora/`, `results/unsloth/` |
+| Scoring of LoRA, QLoRA and Unsloth | `score_hf.py` on Colab T4 | `results/*/answers.csv` |
+| Merge and GGUF | `merge_and_convert.py` + llama.cpp on Colab | `results/merged/`, `results/gguf/gguf_file.json` |
+| Laptop scoring | `score_ollama.py` with Ollama | `results/gguf/` |
+
+`train_lora.py` and `train_unsloth.py` reproduce the same training settings as scripts.
 
 ## Reproducibility notes
 

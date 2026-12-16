@@ -17,18 +17,16 @@ This folder holds only files that a real run produced. Nothing here is filled in
 Every `answers.csv` has empty columns `score_grader1`, `score_grader2`, `score_final`, `error_category` and `notes`.
 
 - Score each answer 1 (correct), 0.5 (partly correct) or 0 (wrong).
-- Two team members grade on their own first, then agree on `score_final`.
+- The team graded every answer together in one pass and agreed on each score while grading, so there is no separate agreement rate.
 - For every wrong or partly correct answer, fill `error_category` with one of:
-  `wrong_tariff_tier`, `wrong_fee`, `meter_reading`, `discount`, `wrong_total`, `outdated_info`,
-  `repetition_or_incomplete`, `truncated`, `refusal_error`, `test_case_problem`.
+  `format`, `missing knowledge`, `refusal error`, `forgetting`, `memorization`, `test-case problem` (Chapter 2 Part C).
 - Then run `python summarize_scores.py` to get accuracy, refusal accuracy, grader agreement,
   truncated answers and tokens per second for the scoreboard.
 
-## Status of the numbers in the root SCOREBOARD.md
+## Status
 
-The Phase 3 numbers in `SCOREBOARD.md` (zero-shot, 3-shot, LoRA, QLoRA, Unsloth, GGUF) were reported
-from runs whose output files are not in this repository yet. Until those files (or new runs) are added
-here, treat those numbers as unverified.
+All Phase 3 rows in the root `SCOREBOARD.md` now come from the graded files in this folder.
+See `cost_table.md` for training cost and `error_analysis.md` for the failure analysis.
 
 ## Why the first evaluations should be re-run
 

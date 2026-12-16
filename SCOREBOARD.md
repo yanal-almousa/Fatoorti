@@ -1,26 +1,33 @@
-# Fatoorti — Evaluation Scoreboard
+# Fatoorti — Scoreboard
 
-The following scores are the reported results from the project's experiments. They should be interpreted in the context of each experiment's evaluation setup.
+All rows use the same 30 test questions (`phase2/tests/test_questions.csv`, 3 of them refusal questions) and greedy decoding.
+Scoring: 1 correct, 0.5 partly correct, 0 wrong. Accuracy = points / 30.
 
-| Stage / Model | Reported score | Notes |
-|---|---:|---|
-| Phase 2 Base | 13.33% | Previously reported result |
-| Phase 2 CPT | 25.00% | Previously reported result |
-| Phase 2 CPT + SFT | 28.33% | Previously reported result |
-| Qwen3-1.7B zero-shot | 58.33% | Phase 3 baseline |
-| Qwen3-1.7B 3-shot | 58.33% | Phase 3 baseline |
-| LoRA16 | 36.67% | Fine-tuned model |
-| QLoRA | 30.00% | Fine-tuned model |
-| Unsloth QLoRA | 26.67%* | Provisional result |
-| Local GGUF Q4_K_M | 5.00%** | Local Ollama evaluation |
+## Phases 2 and 3
 
-* The Unsloth result is provisional because the evaluation output was inconsistently truncated across test questions. It should not be treated as a fully reliable comparison until it is re-evaluated under identical settings.
+| Phase | Model | Method | Accuracy | Refusal accuracy | Peak GPU memory | Training time |
+|---|---|---|---:|---:|---:|---:|
+| 2 | Qwen2.5-1.5B, base | No training | 13.33% | 0% | — | — |
+| 2 | Qwen2.5-1.5B + continued pretraining | QLoRA adapter (Phase 2) | 25.00% | 0% | not recorded | not recorded |
+| 2 | Qwen2.5-1.5B + continued pretraining + SFT | QLoRA adapter (Phase 2) | 28.33% | 0% | not recorded | not recorded |
+| 3 | Qwen3-1.7B, zero-shot | No training | 43.33% | 33.33% | — | — |
+| 3 | Qwen3-1.7B, 3-shot prompt | No training | **60.00%** | **66.67%** | — | — |
+| 3 | Qwen3-1.7B + SFT | LoRA (16-bit base) | 35.00% | 0% | 3.73 GB | 8.94 min |
+| 3 | Qwen3-1.7B + SFT | QLoRA (4-bit base) | 15.00% | 0% | 3.02 GB | 10.19 min |
+| 3 | Qwen3-1.7B + SFT | QLoRA with Unsloth | 21.67% | 33.33% | 4.39 GB | 4.34 min |
+| 3 | Best model (LoRA), Q4_K_M GGUF on a laptop | Local deployment (Ollama) | 25.00% | 0% | — | — |
 
-** The local GGUF result corresponds to a weighted score of 1.5/30 on the 30-question test set. It was graded by one grader; inter-grader agreement was not measured.
+Phase 2 rows are copied from `phase2/SCOREBOARD.md` as reported (not re-scored); Phase 2 did not record peak memory or training time.
 
-## Evaluation Notes
+Phase 3 settings: the training system prompt, the tariff rules and the bill fields named in each question's source,
+256 new tokens. Answers and grades: `phase3/results/*/answers.csv` and `phase3/results/baseline/`.
+Costs: `phase3/results/cost_table.md`. Failure analysis: `phase3/results/error_analysis.md`.
 
-- These results come from different stages and evaluation runs. They should not automatically be treated as a perfectly controlled, like-for-like comparison.
-- Do not interpret score differences as being caused by quantization alone. Model conversion, prompt/template formatting, and inference settings may also affect the result.
-- Phase 2 scores are preserved as previously reported and have not been re-scored here.
-- The Phase 3 rows have no output files in the repository yet. They count as unverified until the runs' CSVs are added under `phase3/results/` (see `phase3/results/README.md`).
+Laptop: HP Victus, Intel Core i5-13420H, 16 GB RAM, RTX 3050 6 GB (Ollama ran on the CPU: `ollama ps` showed 100% CPU, 1.6 GB).
+GGUF file 1.03 GB, speed 20.59 tokens/s on average (median 20.14), 3.76 s per answer.
+
+## Earlier Phase 3 numbers
+
+The first Phase 3 evaluation in `phase_3.ipynb` (kept in `phase3/results/original_runs/`) asked the models with different
+prompts and 100 new tokens: zero-shot 58.33%, 3-shot 58.33%, LoRA 36.67%, QLoRA 30.00%, Unsloth 26.67% (cut off and resumed),
+laptop GGUF 5.00% (thinking mode on). They are not comparable with each other, so the table above replaces them.
