@@ -4,9 +4,9 @@
   "adapter": "/content/drive/MyDrive/Fatoorti_Phase2/qwen_experiment/results/phase3/unsloth_qlora/best_adapter",
   "load_in_4bit": true,
   "decoding": "greedy",
-  "max_new_tokens": 100,
+  "max_new_tokens": 256,
   "include_bill_context": true,
   "truncated_answers": 0,
-  "avg_latency_sec": 2.539,
+  "avg_latency_sec": 2.341,
   "gpu_name": "Tesla T4"
 }

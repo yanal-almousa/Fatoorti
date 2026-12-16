@@ -23,11 +23,11 @@ prompt:
 
 baseline:
   # 100 matches every evaluation already run in phase_3.ipynb.
-  max_new_tokens: 100
+  max_new_tokens: 256
   few_shot_count: 3
 
 evaluation:
-  max_new_tokens: 100
+  max_new_tokens: 256
 
 training:
   max_length: 512
