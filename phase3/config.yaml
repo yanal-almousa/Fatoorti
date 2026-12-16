@@ -17,14 +17,17 @@ prompt:
   # Put the bill fields named in the test question's "source" column into the prompt,
   # the same way Phase 2 scoring did. Without them, bill-specific questions cannot be answered.
   include_bill_context: true
-  system_prompt: "أنت مساعد فاتورتي، متخصص في شرح فواتير الكهرباء المنزلية الأردنية فقط. أجب باللغة العربية بإيجاز ودقة. إذا كان السؤال خارج هذا النطاق أو لا تتوفر معلومات كافية للإجابة، ارفض بوضوح."
+  # Exactly the system prompt the existing LoRA, QLoRA and Unsloth adapters were trained with
+  # (phase_3.ipynb), so evaluation uses the same format as training.
+  system_prompt: "أنت مساعد متخصص في شرح فواتير الكهرباء الأردنية. أجب باللغة العربية بدقة وبناءً على المعلومات المتاحة."
 
 baseline:
-  max_new_tokens: 256
+  # 100 matches every evaluation already run in phase_3.ipynb.
+  max_new_tokens: 100
   few_shot_count: 3
 
 evaluation:
-  max_new_tokens: 256
+  max_new_tokens: 100
 
 training:
   max_length: 512

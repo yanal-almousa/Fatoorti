@@ -3,7 +3,6 @@
 from pathlib import Path
 
 import pandas as pd
-import torch
 
 
 class PadCollator:
@@ -13,6 +12,8 @@ class PadCollator:
         self.pad_token_id = pad_token_id
 
     def __call__(self, batch):
+        import torch
+
         longest = 0
         for example in batch:
             if len(example["input_ids"]) > longest:
