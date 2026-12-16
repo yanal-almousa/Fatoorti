@@ -1,0 +1,9 @@
+{
+  "run": "lora_16bit",
+  "optimizer_steps": 51,
+  "best_validation_loss": 0.14972485601902008,
+  "best_checkpoint": "/content/drive/MyDrive/Fatoorti_Phase2/qwen_experiment/results/phase3/lora_16bit/checkpoint-51",
+  "adapter_size_mb": 66.55,
+  "train_minutes": "copy from notebook output",
+  "peak_gpu_memory_gb": "copy from notebook output"
+}

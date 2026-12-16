@@ -1,0 +1,9 @@
+{
+  "run": "unsloth_qlora",
+  "optimizer_steps": 51,
+  "best_validation_loss": 0.14067858457565308,
+  "best_checkpoint": "/content/drive/MyDrive/Fatoorti_Phase2/qwen_experiment/results/phase3/unsloth_qlora/checkpoint-51",
+  "adapter_size_mb": 66.55,
+  "train_minutes": "copy from notebook output",
+  "peak_gpu_memory_gb": "copy from notebook output"
+}
