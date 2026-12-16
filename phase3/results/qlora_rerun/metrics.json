@@ -1,0 +1,9 @@
+{
+  "run": "qlora_4bit_v2 (Rashed's notebook code, logging_steps=1 added)",
+  "train_minutes": 10.19,
+  "start_gpu_memory_gb": 1.96,
+  "peak_gpu_memory_gb": 3.02,
+  "best_validation_loss": 0.1444864422082901,
+  "best_checkpoint": "/content/drive/MyDrive/Fatoorti_Phase2/qwen_experiment/results/phase3/qlora_4bit_v2/checkpoint-51",
+  "optimizer_steps": 51
+}
