@@ -1,0 +1,12 @@
+{
+  "name": "lora_v2",
+  "model": "Qwen/Qwen3-1.7B",
+  "adapter": "/content/drive/MyDrive/Fatoorti_Phase2/qwen_experiment/results/phase3/lora_16bit_v2/best_adapter",
+  "load_in_4bit": false,
+  "decoding": "greedy",
+  "max_new_tokens": 256,
+  "include_bill_context": true,
+  "truncated_answers": 0,
+  "avg_latency_sec": 2.472,
+  "gpu_name": "Tesla T4"
+}

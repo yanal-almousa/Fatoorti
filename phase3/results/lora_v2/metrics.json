@@ -1,0 +1,10 @@
+{
+  "run": "LoRA 16-bit on SFT v2 (v1 notebook settings)",
+  "train_pairs": 360,
+  "validation_pairs": 40,
+  "train_minutes": 9.89,
+  "start_gpu_memory_gb": 3.27,
+  "peak_gpu_memory_gb": 4.31,
+  "best_validation_loss": 0.1396721601486206,
+  "optimizer_steps": 69
+}
