@@ -11,6 +11,7 @@ Every run took 51 optimizer steps on a Colab Tesla T4 (15 GB).
 | QLoRA, first run | 4-bit NF4 | 17,432,576 (1.003%) | about 2.4 GB | 3.02 GB | 9.63 min | 66.55 MB | 0.1580 |
 | QLoRA, rerun (used for scoring) | 4-bit NF4 | 17,432,576 (1.003%) | about 2.4 GB | 3.02 GB | 10.19 min | 66.55 MB | 0.1445 |
 | Unsloth QLoRA | 4-bit | 17,432,576 (1.003%) | about 2.4 GB | 4.39 GB | 4.34 min | 66.55 MB | 0.1407 |
+| LoRA on SFT v2 (extra experiment) | 16-bit | 17,432,576 (1.003%) | about 3.7 GB | 4.31 GB | 9.89 min (69 steps) | 66.55 MB | 0.1397 |
 
 Peak memory is `torch.cuda.max_memory_allocated()` after training, in GiB. Sources: `phase_3.ipynb` (LoRA, first QLoRA run, Unsloth),
 `results/qlora_rerun/metrics.json` (QLoRA rerun), `results/*/metrics_from_drive.json` (steps, validation loss, adapter size).
@@ -47,3 +48,8 @@ The adapter has 17,432,576 trainable parameters.
 - The Unsloth run used TRL's `SFTTrainer` with Unsloth's padding-free batching and `train_on_responses_only`, so its loss also
   covered the empty `<think></think>` block (23 supervised tokens on the first example instead of 20). Model, data, rank,
   learning rate, batch size and number of steps were the same.
+
+## LoRA on SFT v2
+
+360 training pairs instead of 270, so 69 optimizer steps instead of 51. Its peak memory is higher (4.31 GB vs 3.73 GB)
+because the 60 bill-reading pairs carry the bill fields in the prompt, so sequences are several times longer.

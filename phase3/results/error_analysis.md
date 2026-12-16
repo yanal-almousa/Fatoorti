@@ -77,3 +77,24 @@ Ollama 0.40 ignored the `TEMPLATE` in our Modelfile and used the Qwen3 Jinja tem
 (`ollama show fatoorti --template`). That template turns thinking on unless it is told otherwise, so the first local
 answers started with an invented `<think>` block. Calling the model with `think=False` (as `app/app.py` already does and
 `score_ollama.py` now does) fixed it. The earlier local score of 5% was most likely measured with thinking on.
+
+## Extra experiment: LoRA on SFT v2
+
+The v1 failures point at the training data, so we added 100 pairs (`phase3/make_sft_v2.py`): 40 refusals on unrelated topics
+and 60 questions that make the model read fields from an invented bill in the prompt (company, city, month, reading date,
+fuel difference, settlement). None of them copies or paraphrases a test question (highest character-trigram similarity
+0.29, `phase3/data/sft_v2/overlap_check.csv`), and the refusal topics avoid the three test refusals. Same LoRA settings.
+
+| | LoRA v1 | LoRA v2 |
+|---|---:|---:|
+| Accuracy | 35.00% | 38.33% |
+| Refusal accuracy | 0% | **100%** |
+| Memorization failures | 7 | 2 |
+| Refusal errors | 3 | 5 |
+
+What changed, question by question: v2 now refuses all three out-of-scope questions (Q28–Q30) and answers Q4 (18.300) and
+Q10 (meter readings) correctly. But it learned to refuse too eagerly: it refused five answerable questions (Q6, Q13, Q14,
+Q15, Q25), all of them about prices or tariff rules, and it got Q5 and Q7 wrong that v1 had right. The "الناتج ... دينار"
+template mostly disappeared (memorization 7 → 2), and one new template appeared: Q12 says the meter is "in Aqaba", copied
+from the invented bills. The gain is about 1 question in 30, which is within the noise of a 30-question test set; the
+refusal change (0/3 → 3/3) is the clear effect.

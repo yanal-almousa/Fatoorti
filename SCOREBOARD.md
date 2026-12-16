@@ -16,6 +16,7 @@ Scoring: 1 correct, 0.5 partly correct, 0 wrong. Accuracy = points / 30.
 | 3 | Qwen3-1.7B + SFT | QLoRA (4-bit base) | 15.00% | 0% | 3.02 GB | 10.19 min |
 | 3 | Qwen3-1.7B + SFT | QLoRA with Unsloth | 21.67% | 33.33% | 4.39 GB | 4.34 min |
 | 3 | Best model (LoRA), Q4_K_M GGUF on a laptop | Local deployment (Ollama) | 25.00% | 0% | — | — |
+| 3 (extra) | Qwen3-1.7B + SFT v2 (adds 40 refusal and 60 bill-reading pairs) | LoRA (16-bit base) | 38.33% | **100%** | 4.31 GB | 9.89 min |
 
 Phase 2 rows are copied from `phase2/SCOREBOARD.md` as reported (not re-scored); Phase 2 did not record peak memory or training time.
 
@@ -25,6 +26,10 @@ Costs: `phase3/results/cost_table.md`. Failure analysis: `phase3/results/error_a
 
 Laptop: HP Victus, Intel Core i5-13420H, 16 GB RAM, RTX 3050 6 GB (Ollama ran on the CPU: `ollama ps` showed 100% CPU, 1.6 GB).
 GGUF file 1.03 GB, speed 20.59 tokens/s on average (median 20.14), 3.76 s per answer.
+
+The extra row is an experiment after the required runs: same LoRA settings, training data v2 from `phase3/make_sft_v2.py`
+(the 300 Phase 2 pairs plus 100 new pairs, none overlapping the test set; see `phase3/data/sft_v2/overlap_check.csv`).
+It fixed refusals (3/3) but refused 5 answerable questions; details in `phase3/results/error_analysis.md`.
 
 ## Earlier Phase 3 numbers
 

@@ -169,6 +169,8 @@ See `results/README.md` for the scoring scale and error categories.
 
 `train_lora.py` and `train_unsloth.py` reproduce the same training settings as scripts.
 
+Extra experiment: `python make_sft_v2.py` builds `data/sft_v2/` (Phase 2 pairs + 40 refusal + 60 bill-reading pairs, with an overlap check against the test set). LoRA was retrained on it with the same settings (`results/lora_v2/`).
+
 ## Reproducibility notes
 
 - Seed 42 everywhere; every setting lives in `config.yaml`.
