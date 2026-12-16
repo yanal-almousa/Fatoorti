@@ -1,0 +1,16 @@
+{
+  "ollama_model": "fatoorti",
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_predict": 256,
+    "num_ctx": 4096
+  },
+  "include_bill_context": true,
+  "avg_tokens_per_sec": 20.59,
+  "median_tokens_per_sec": 20.14,
+  "avg_latency_sec": 3.762,
+  "truncated_answers": 1,
+  "machine": "Windows-11-10.0.26300-SP0",
+  "note": "Add the laptop GPU/RAM and the output of `ollama ps` here by hand."
+}

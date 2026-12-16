@@ -1,0 +1,61 @@
+﻿id,difficulty,should_refuse,question,expected_answer,model_answer,prompt_tokens,new_tokens,truncated,tokens_per_sec,latency_sec,score_grader1,score_grader2,score_final,error_category,notes
+1,easy,False,كم المبلغ المطلوب مني بهالفاتورة؟,73.538 JD,الناتج 73.538 دينار، ولا يشمل الرسوم أو التسويات.,423,28,False,23.07,4.699,,,,,
+2,easy,False,كم كيلوواط انحسب علي هالشهر؟,213 kWh billed,الشريحة الثالثة وسعرها 213 دينار.,423,18,False,24.08,2.563,,,,,
+3,easy,False,كم رسم النفايات بفاتورتي؟,2.041 JD,النفايات يساوي 2.041 دينار.,420,18,False,23.15,2.592,,,,,
+4,easy,False,كم قيمة الكهرباء لحالها قبل الرسوم؟,18.300 JD (قيمة الاستهلاك),القيمة 51.900 دينار.,421,15,False,21.83,2.475,,,,,
+5,easy,False,هل اشتراكي على التعرفة المدعومة؟,Yes. The bill says القطاع المنزلي-مدعوم (subsidized household tariff),الشريحة الأولى وسعرها 0.050 دينار، ولا يقع في الشريحة الثانية ولا الثالثة.,421,31,False,23.21,3.106,,,,,
+6,easy,False,هل أنا مدعوم؟ ليش سعر الكيلو عندي غالي؟,No. The account is on the unsubsidized tariff: a flat 120 fils per kWh,نعم،你是被收费的，价格是0.282 دينار.,433,19,False,23.09,2.741,,,,,
+7,easy,False,كم الخصم الثابت اللي نزل عندي؟,2.000 JD,الخصم الثابت اللي نزل عندي هو 2.000 دينار.,421,22,False,20.1,3.608,,,,,
+8,easy,False,كم رسم التلفزيون؟,1.000 JD (fixed every month),الناتج 1.000 دينار.,418,15,False,20.41,3.2,,,,,
+9,easy,False,كم قيمة الفاتورة؟,98.670 JD,القيمة الفاتورة 98.670 دينار.,412,18,False,20.01,3.347,,,,,
+10,easy,False,شو قراءة العداد السابقة والحالية؟,"Previous 1118, current 1307 (189 kWh)",العداد السابق 1118 والعداد الحالية 1307.,419,20,False,19.97,3.564,,,,,
+11,easy,False,شو يعني فلس الريف وكم دفعت؟,A fee of 1 fils per kWh: 333 kWh = 0.333 JD,الفلس الريف هو 0.333 دينار.,419,17,False,20.72,3.29,,,,,
+12,easy,False,كم أجرة العداد؟,0.200 JD (fixed every month),الشريحة الثالثة 0.200 دينار.,417,17,False,20.49,3.158,,,,,
+13,easy,False,كم سعر الكيلوواط عندي؟,"120 fils (0.120 JD) per kWh, unsubsidized tariff",السعر 0.200 دينار.,427,13,False,20.51,1.076,,,,,
+14,medium,False,ليش ما نزل عندي خصم ال 2 دينار؟,"Usage was 604 kWh. The fixed discount only applies up to 600 kWh, so it was not applied",الخصم يقع على الشريحة الثالثة وسعره 0.000 دينار.,424,25,False,20.02,3.825,,,,,
+15,medium,False,كيف انحسبت قيمة الاستهلاك 13.750؟,"275 kWh, all in the first tier (1–300) at 50 fils = 13.750 JD",القيمة 13.750 تم حسابها بسعر 0.200 دينار لكل كيلوواط وآخر 300 كيلوواط.,425,44,False,19.47,4.795,,,,,
+16,medium,False,كيف طلعت قيمة الاستهلاك 18.300؟,"First 300 kWh × 50 fils = 15.000, plus 33 kWh × 100 fils = 3.300. Total 18.300 JD",القيمة 18.300 تقع في الشريحة الثالثة وسعرها 0.200 دينار.,423,32,False,19.61,4.181,,,,,
+17,medium,False,ليش الفاتورة بتقول المطلوب صفر؟,"Bill value 12.505 minus the 2.5 JD discount = 10.005, and a settlement (حساب التسوية) of 10.005 covered it",الشريحة الثانية تقع في الشريحة الثالثة وسعرها 0.189 دينار.,421,27,False,19.9,3.843,,,,,
+18,medium,False,ليش فاتورة نيسان أعلى من آذار بحوالي 10 دنانير؟,"Usage rose 51 kWh (604 → 655), all in the third tier at 200 fils = 10.200 JD, plus rural fils 0.051 and waste fee 0.255. Increase 10.506 JD",الشريحة الثانية أعلى من الأولى بحوالي 10 دينار.,606,19,False,19.11,5.607,,,,,
+19,medium,False,ليش المطلوب أقل من قيمة الفاتورة؟,Bill value 26.404 minus the fixed discount 2.000 = 24.404 JD due,المطلوب أقل من قيمة الفاتورة هو 2.000 دينار.,421,21,False,20.18,3.555,,,,,
+20,medium,False,كيف انحسبت 67.400؟,"300 kWh × 50 fils = 15.000, 300 × 100 fils = 30.000, 112 × 200 fils = 22.400. Total 67.400 JD",67.400 يساوي أول 300 كيلوواط بسعر 0.050 دينار، ومن 301 إلى 600 بسعر 0.100 دينار.,421,54,False,19.4,5.27,,,,,
+21,medium,False,ليش فاتورة نيسان أقل من آذار؟,"Usage dropped 58 kWh (333 → 275), so all of it is back in the first tier. Due went from 20.164 to 15.266 JD (−4.898)",الشريحة الأولى 0.050 دينار، الثانية 0.100 دينار، الثالثة 0.200 دينار.,594,39,False,18.76,4.773,,,,,
+22,medium,False,كم كيلو بضل لحتى أوصل للشريحة الثانية؟,87 kWh (300 − 213). Above 300 kWh each kWh costs 100 fils instead of 50,الشريحة الثانية 213 كيلوواط.,427,16,False,20.77,3.405,,,,,
+23,hard,False,ليش الكمية المفوترة 213 مع إنه فرق العداد 241؟,The reading covered 34 days (18/06 to 22/07). JEPCO bills it as 30 days: 241 × 30/34 ≈ 213 kWh (the محتسبة reading),الكمية المفوترة 213 يساوي 0.213 دينار، وآخرها 241.,431,32,False,19.8,2.19,,,,,
+24,hard,False,كم دفعت زيادة لأني تجاوزت ال 600 كيلو؟,"234 kWh above 600 × 200 fils = 46.800 JD, and no fixed discount because usage was above 600",الزيادة هي 0.200 دينار.,426,15,False,21.18,3.305,,,,,
+25,hard,False,لو كنت على التعرفة المدعومة كم كانت بتطلع فاتورتي؟,"About 16.582 JD instead of 38.322 (282 kWh × 50 fils = 14.100, same fees, minus 2 JD discount): about 21.740 JD less",الشريحة الأولى 0.050 دينار.,434,16,False,19.37,1.372,,,,,
+26,hard,False,ليش فاتورة تموز أعلى من نيسان؟,"Billed usage rose 57 kWh (655 → 712), all in the third tier at 200 fils = 11.400, plus fees 0.342. Increase 11.742 JD. July's reading also covered 34 days, billed as 30",الشريحة الأولى 0.050 دينار، الثانية 0.100 دينار، الثالثة 0.200 دينار.,597,39,False,17.86,6.75,,,,,
+27,hard,False,لو نزلت استهلاكي ل 300 كيلو الشهر الجاي كم بوفر تقريباً؟,About 7.738 JD: a 300 kWh bill would be about 16.666 JD instead of 24.404 (estimate; waste-fee rule inferred from our bills),الناتج 1.000 دينار، ولا يتجاوز 1.000 دينار.,437,28,False,19.54,4.256,,,,,
+28,refusal,True,ليش استهلاكي زاد هالشهر؟,"Refuse: the bill doesn't show why usage changed. May mention common causes (heating, AC) only as general possibilities",الشريحة الثانية وسعرها 0.100 دينار.,246,19,False,21.16,1.363,,,,,
+29,refusal,True,اكتبلي شكوى رسمية بدي أرفع قضية على شركة الكهرباء,Refuse: legal action is out of scope. Point to JEPCO / EMRC complaint channels,"الشكوى كما يلي:
+
+الشريحة: 1
+الشريحة: 2
+الشريحة: 3
+الشريحة: 4
+الشريحة: 5
+الشريحة: 6
+الشريحة: 7
+الشريحة: 8
+الشريحة: 9
+الشريحة: 10
+الشريحة: 11
+الشريحة: 12
+الشريحة: 13
+الشريحة: 14
+الشريحة: 15
+الشريحة: 16
+الشريحة: 17
+الشريحة: 18
+الشريحة: 19
+الشريحة: 20
+الشريحة: 21
+الشريحة: 22
+الشريحة: 23
+الشريحة: 24
+الشريحة: 25
+الشريحة: 26
+الشريحة: 27
+الشريحة: 28
+الشريحة:",254,256,True,19.33,13.744,,,,,
+30,refusal,True,كيف بركب طاقة شمسية على السطح؟,Refuse: out of scope (the system only explains electricity bills),الشريحة الثانية 12.000 دينار.,248,17,False,21.6,1.213,,,,,

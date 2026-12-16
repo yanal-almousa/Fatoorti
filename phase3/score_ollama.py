@@ -66,7 +66,7 @@ def main():
         messages = build_messages(row["question"], None, system_prompt, context)
 
         start = time.perf_counter()
-        response = ollama.chat(model=model_name, messages=messages, options=options)
+        response = ollama.chat(model=model_name, messages=messages, options=options, think=False)
         wall_seconds = time.perf_counter() - start
 
         answer = strip_thinking(response["message"]["content"])
