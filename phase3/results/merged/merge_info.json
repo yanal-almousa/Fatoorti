@@ -1,0 +1,6 @@
+{
+  "adapter": "/content/drive/MyDrive/Fatoorti_Phase2/qwen_experiment/results/phase3/lora_16bit/best_adapter",
+  "merged_dir": "/content/Fatoorti/phase3/checkpoints/merged",
+  "adapter_vs_merged_identical": "5/5",
+  "quantization": "Q4_K_M"
+}

@@ -1,0 +1,6 @@
+{
+  "file": "fatoorti-Q4_K_M.gguf",
+  "source": "LoRA 16-bit adapter merged into Qwen3-1.7B",
+  "quantization": "Q4_K_M",
+  "size_gb": 1.031
+}
