@@ -1,0 +1,75 @@
+# Fatoorti Phase 3 settings.
+# All paths are relative to the repository root.
+# LoRA, QLoRA and Unsloth use the same model, data and training settings.
+# The only intended difference between LoRA and QLoRA is the 4-bit base model.
+
+seed: 42
+model_name: "Qwen/Qwen3-1.7B"
+disable_thinking: true
+
+data:
+  train_path: "phase2/data/sft/train.jsonl"
+  validation_path: "phase2/data/sft/validation.jsonl"
+  test_path: "phase2/tests/test_questions.csv"
+  bills_path: "phase2/data/bills.csv"
+
+prompt:
+  # Put the bill fields named in the test question's "source" column into the prompt,
+  # the same way Phase 2 scoring did. Without them, bill-specific questions cannot be answered.
+  include_bill_context: true
+  system_prompt: "أنت مساعد فاتورتي، متخصص في شرح فواتير الكهرباء المنزلية الأردنية فقط. أجب باللغة العربية بإيجاز ودقة. إذا كان السؤال خارج هذا النطاق أو لا تتوفر معلومات كافية للإجابة، ارفض بوضوح."
+
+baseline:
+  max_new_tokens: 256
+  few_shot_count: 3
+
+evaluation:
+  max_new_tokens: 256
+
+training:
+  max_length: 512
+  learning_rate: 2.0e-4
+  num_train_epochs: 3
+  per_device_train_batch_size: 1
+  per_device_eval_batch_size: 1
+  gradient_accumulation_steps: 16
+  warmup_steps: 5
+  lr_scheduler_type: "cosine"
+  weight_decay: 0.01
+  fp16: true
+  gradient_checkpointing: true
+  eval_steps: 25
+  save_steps: 25
+  logging_steps: 5
+
+lora:
+  r: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  target_modules: "all-linear"
+
+qlora:
+  load_in_4bit: true
+  bnb_4bit_quant_type: "nf4"
+  bnb_4bit_compute_dtype: "float16"
+  bnb_4bit_use_double_quant: true
+
+unsloth:
+  model_name: "unsloth/Qwen3-1.7B"
+  load_in_4bit: true
+
+outputs:
+  # Checkpoints stay out of Git. Results (CSVs, plots, metrics) go to phase3/results/.
+  checkpoints_dir: "phase3/checkpoints"
+  results_dir: "phase3/results"
+
+hub:
+  # Private Hugging Face repositories. Give the instructor account (a-mustafa) read access.
+  lora_repo: "fatoorti-team/fatoorti-lora"
+  qlora_repo: "fatoorti-team/fatoorti-qlora"
+  gguf_repo: "fatoorti-team/fatoorti-gguf"
+
+local_deployment:
+  ollama_model: "fatoorti"
+  quantization_method: "Q4_K_M"
+  ollama_num_ctx: 4096

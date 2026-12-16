@@ -23,3 +23,4 @@ The following scores are the reported results from the project's experiments. Th
 - These results come from different stages and evaluation runs. They should not automatically be treated as a perfectly controlled, like-for-like comparison.
 - Do not interpret score differences as being caused by quantization alone. Model conversion, prompt/template formatting, and inference settings may also affect the result.
 - Phase 2 scores are preserved as previously reported and have not been re-scored here.
+- The Phase 3 rows have no output files in the repository yet. They count as unverified until the runs' CSVs are added under `phase3/results/` (see `phase3/results/README.md`).
