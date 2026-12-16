@@ -1,2 +1,17 @@
+# Local app and local evaluation (laptop)
 ollama
 pandas
+PyYAML
+
+# Baseline evaluation and training (GPU runtime such as Colab or Kaggle)
+torch
+transformers>=4.51
+peft
+accelerate
+bitsandbytes
+datasets
+matplotlib
+huggingface_hub
+
+# Unsloth is installed separately in its own runtime (see phase3/README.md):
+#   pip install unsloth

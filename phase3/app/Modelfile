@@ -2,6 +2,19 @@
 
 PARAMETER temperature 0
 PARAMETER num_ctx 4096
+PARAMETER stop "<|im_end|>"
+PARAMETER stop "<|im_start|>"
+
+# Qwen3 chat format (ChatML). The empty <think> block matches how the adapter was trained
+# (enable_thinking=False), so the model answers directly instead of starting a reasoning block.
+TEMPLATE """{{- range .Messages }}<|im_start|>{{ .Role }}
+{{ .Content }}<|im_end|>
+{{ end }}<|im_start|>assistant
+<think>
+
+</think>
+
+"""
 
 SYSTEM """أنت مساعد متخصص في شرح فواتير الكهرباء الأردنية.
 أجب باللغة العربية بدقة وبناءً على المعلومات المتاحة.

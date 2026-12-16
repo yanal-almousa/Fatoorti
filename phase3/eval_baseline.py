@@ -8,7 +8,7 @@ import torch
 import yaml
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
-from src.data_prep import load_jsonl, render_prompt_only
+from src.data_prep import get_bill_context, load_bills, load_jsonl, render_prompt_only
 
 
 def set_seed(seed: int) -> None:
@@ -27,6 +27,8 @@ def evaluate_mode(
     max_new_tokens: int,
     disable_thinking: bool,
     output_csv: Path,
+    system_prompt: str = None,
+    bills_df: pd.DataFrame = None,
 ) -> pd.DataFrame:
     rows = []
     shots = few_shot_pairs if mode == "3-shot" else None
@@ -37,11 +39,17 @@ def evaluate_mode(
         expected = str(row.get("expected_answer", "")).strip()
         difficulty = str(row.get("difficulty", "")).strip()
 
+        context = None
+        if bills_df is not None:
+            context = get_bill_context(row.get("source", ""), bills_df)
+
         prompt_text = render_prompt_only(
             tokenizer=tokenizer,
             question=question,
             few_shot_pairs=shots,
             disable_thinking=disable_thinking,
+            system_prompt=system_prompt,
+            context=context,
         )
 
         inputs = tokenizer(prompt_text, return_tensors="pt").to(model.device)
@@ -114,8 +122,14 @@ def main() -> None:
     test_path = repo_root / cfg["data"]["test_path"]
     train_path = repo_root / cfg["data"]["train_path"]
 
-    test_df = pd.read_csv(test_path)
+    test_df = pd.read_csv(test_path, encoding="utf-8-sig")
     train_data = load_jsonl(train_path)
+
+    prompt_cfg = cfg.get("prompt", {})
+    system_prompt = prompt_cfg.get("system_prompt")
+    bills_df = None
+    if prompt_cfg.get("include_bill_context", False):
+        bills_df = load_bills(repo_root / cfg["data"]["bills_path"])
 
     rng = random.Random(int(cfg["seed"]))
     few_shot_pairs = rng.sample(train_data, k=min(few_shot_count, len(train_data)))
@@ -133,7 +147,7 @@ def main() -> None:
     )
     model.eval()
 
-    results_dir = phase3_dir / "results"
+    results_dir = phase3_dir / "results" / "baseline"
     evaluate_mode(
         model=model,
         tokenizer=tokenizer,
@@ -143,6 +157,8 @@ def main() -> None:
         max_new_tokens=max_new_tokens,
         disable_thinking=disable_thinking,
         output_csv=results_dir / "baseline_zero_shot.csv",
+        system_prompt=system_prompt,
+        bills_df=bills_df,
     )
     evaluate_mode(
         model=model,
@@ -153,6 +169,8 @@ def main() -> None:
         max_new_tokens=max_new_tokens,
         disable_thinking=disable_thinking,
         output_csv=results_dir / "baseline_3_shot.csv",
+        system_prompt=system_prompt,
+        bills_df=bills_df,
     )
 
 
